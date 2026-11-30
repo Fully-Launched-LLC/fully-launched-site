@@ -234,10 +234,9 @@ a.why-card:hover{border-color:rgba(196,168,130,.55); transform:translateY(-2px)}
 
 /* Horizontal (photo left, bio right) variant of .team-card-lp — a
    modifier, not a change to .team-card-lp itself, since Home's "Meet the
-   team" grid still uses the original stacked/vertical shape. Paired with
-   .who-block below to keep these sections noticeably shorter overall
-   than the old stacked layout (tall photo + text below it), not just a
-   wider row at the same section height. align-items:center (not
+   team" grid still uses the original stacked/vertical shape. Keeps these
+   sections shorter than the old stacked layout (tall photo + text below
+   it). align-items:center (not
    stretch) so the photo keeps its own aspect-ratio instead of being
    force-stretched to match the text column's height. */
 .team-card-lp.team-card-row{display:flex; align-items:center; text-align:left}
@@ -252,22 +251,6 @@ a.why-card:hover{border-color:rgba(196,168,130,.55); transform:translateY(-2px)}
   .team-card-lp.team-card-row{flex-direction:column}
   .team-card-lp.team-card-row .team-photo-lp{width:100%; flex:none}
 }
-.navy-block.who-block{padding:72px 0}
-
-/* .note-row/.btn-ghost (styles.css) were designed for the old dark-theme
-   navy sections: white text and a near-white border, invisible against
-   this section's own white background. Every current usage (Social/
-   Websites/AI Integration's "How we fix it") sits on .grid-section, not
-   navy, so it needs a light-on-white variant instead — this is the
-   actual source of the oversized-looking gap reported under those
-   pages' tier cards: not extra padding, invisible content still taking
-   up its normal space. Colors reused from the same navy/opacity values
-   already used elsewhere on this card system (.why-card p etc.) rather
-   than invented fresh. */
-.grid-section .note-row{border-top-color:rgba(27,43,75,.12)}
-.grid-section .note-row p{color:rgba(27,43,75,.68)}
-.grid-section .btn-ghost{color:var(--lp-navy); border-color:rgba(27,43,75,.25)}
-.grid-section .btn-ghost:hover{border-color:var(--lp-navy)}
 
 /* ---- "Websites we've built" / "What we've built" / "Stores we've
    launched and grown" (Websites, AI Integration, E-Commerce). One shared
@@ -305,12 +288,17 @@ a.why-card:hover{border-color:rgba(196,168,130,.55); transform:translateY(-2px)}
 /* A lone card (AI page) sits centered at normal card width instead of
    stretching or hugging the left edge under a centered heading. */
 .why-grid.work-grid.is-single{grid-template-columns:minmax(0,400px); justify-content:center}
-/* Work cards share the navy "Who you'll work with" section, so it needs
-   the full navy-block top padding back instead of who-block's short one. */
-.navy-block.who-block.has-work{padding-top:120px}
 /* E-Commerce "Stores we've launched and grown": 4 cards read as a 2x2 on
    desktop instead of 3 + an orphan. Tablet (2) and mobile (1) unchanged. */
 @media (min-width:981px){ .why-grid.work-grid.is-pairs{grid-template-columns:repeat(2,1fr)} }
-/* A card with no button (Lux Global Goods) keeps its own height instead of
-   stretching to its row, so it has no blank area under its text. */
-.why-card.work-card.is-natural{align-self:start}
+
+/* ---- Branch pages: work section (navy) -> "Who you'll work with" (white
+   grid) -> closing CTA (navy). Both new sections use the standard 120px
+   .navy-block / .grid-section padding. The cream person card gets a soft
+   shadow and a slightly firmer border so it doesn't wash out on white. */
+.grid-section.who-section .team-card-lp.team-card-row{border-color:rgba(27,43,75,.14);
+  box-shadow:0 18px 40px -22px rgba(27,43,75,.35)}
+/* Navy closing CTA sits directly on the same-navy footer, so a thin tan
+   rule marks where one ends and the other begins. */
+.navy-block.cta-navy{border-bottom:1px solid rgba(196,168,130,.55)}
+.cta-navy .cta-secondary:hover{color:#fff}

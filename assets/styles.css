@@ -306,16 +306,9 @@ body[data-planet="earth"] .title{top:calc(182 * var(--u))}
   color:rgba(255,255,255,.5); font-weight:600}
 .section-head h2{font-family:var(--font-serif); font-weight:400; text-transform:uppercase;
   font-size:clamp(26px,4vw,42px); margin-top:8px; line-height:1.08}
-.btn-ghost{display:inline-block; font-size:13px; text-transform:uppercase; letter-spacing:.05em;
-  font-weight:600; padding:12px 20px; border:1px solid rgba(255,255,255,.3); color:#fff;
-  text-decoration:none; background:none; cursor:pointer}
-.btn-ghost:hover{border-color:#fff}
 .chip-row{display:flex; gap:10px; flex-wrap:wrap; margin:22px 0 0}
 .chip{font-size:12px; text-transform:uppercase; letter-spacing:.05em;
   border:1px solid rgba(255,255,255,.25); padding:8px 14px; color:rgba(255,255,255,.75)}
-.note-row{margin-top:40px; padding-top:28px; border-top:1px solid rgba(255,255,255,.1);
-  display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; align-items:center}
-.note-row p{max-width:560px; font-size:14px; line-height:1.6; color:rgba(255,255,255,.65); margin:0}
 
 /* ============ DETAIL SECTIONS ============ */
 .detail{padding:96px 0; border-bottom:1px solid rgba(255,255,255,.08); scroll-margin-top:var(--nav-h)}
