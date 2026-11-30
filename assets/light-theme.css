@@ -130,7 +130,7 @@ a.why-card:hover{border-color:rgba(196,168,130,.55); transform:translateY(-2px)}
 /* 4 team cards want their own 4-across/2-across/1-across rhythm (matching
    the old .team-grid's breakpoints) rather than the shared .why-grid's
    3-column default and single 760px collapse. */
-.why-grid.team-grid-lp{grid-template-columns:repeat(4,1fr)}
+.why-grid.team-grid-lp{grid-template-columns:repeat(3,1fr)}
 @media (max-width:980px){ .why-grid.team-grid-lp{grid-template-columns:repeat(2,1fr)} }
 @media (max-width:600px){ .why-grid.team-grid-lp{grid-template-columns:1fr} }
 
@@ -268,3 +268,49 @@ a.why-card:hover{border-color:rgba(196,168,130,.55); transform:translateY(-2px)}
 .grid-section .note-row p{color:rgba(27,43,75,.68)}
 .grid-section .btn-ghost{color:var(--lp-navy); border-color:rgba(27,43,75,.25)}
 .grid-section .btn-ghost:hover{border-color:var(--lp-navy)}
+
+/* ---- "Websites we've built" / "What we've built" / "Stores we've
+   launched and grown" (Websites, AI Integration, E-Commerce). One shared
+   card on top of .why-card so all three pages match. Sits on .navy-block
+   like the old testimonial cards did. 1 / 2 / 3 columns at mobile /
+   tablet / desktop. Grid items stretch to the tallest card in their row;
+   the card is a flex column so content stays top-aligned and the button
+   (when there is one) pins to the bottom edge. Cards with no screenshot
+   just omit .work-shot: the tan top rule keeps them from reading as an
+   empty slot. */
+.why-grid.work-grid{grid-template-columns:repeat(3,1fr)}
+@media (max-width:980px){ .why-grid.work-grid{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:600px){ .why-grid.work-grid{grid-template-columns:1fr} }
+.why-card.work-card{display:flex; flex-direction:column; padding:0; overflow:hidden}
+.why-card.work-card:not(:has(.work-shot)){border-top:3px solid var(--lp-tan)}
+.work-shot{display:block; aspect-ratio:16/10; overflow:hidden;
+  border-bottom:1px solid rgba(27,43,75,.1); background:#eef0f4}
+.work-shot img{display:block; width:100%; height:100%; object-fit:cover; object-position:top center}
+.work-body{flex:1; display:flex; flex-direction:column; align-items:flex-start; padding:22px 24px 24px}
+.work-tags{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px}
+.work-tag{font-family:var(--lp-font-body); font-size:11px; font-weight:600; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--lp-navy); background:rgba(196,171,130,.22);
+  border-radius:999px; padding:4px 10px}
+.work-tag.is-status{background:transparent; border:1px solid rgba(27,43,75,.2)}
+.why-card.work-card h4{margin:0 0 8px}
+.work-body .work-note{margin:10px 0 0; font-size:12.5px; color:rgba(27,43,75,.55)}
+.work-btn{display:inline-block; font-family:var(--lp-font-body); font-size:14px;
+  font-weight:500; color:var(--lp-navy); text-decoration:none; border:1px solid rgba(27,43,75,.25);
+  border-radius:999px; padding:9px 18px; transition:border-color .2s, background .2s}
+.work-btn:hover{border-color:var(--lp-navy); background:rgba(27,43,75,.04)}
+.work-btn-wrap{margin-top:auto; padding-top:20px}
+.work-body .work-stat{margin:12px 0 0; font-size:13px; font-weight:600; color:var(--lp-navy)}
+.work-body .work-stat + .work-note{margin-top:4px}
+.work-sub{margin:18px auto 0}
+/* A lone card (AI page) sits centered at normal card width instead of
+   stretching or hugging the left edge under a centered heading. */
+.why-grid.work-grid.is-single{grid-template-columns:minmax(0,400px); justify-content:center}
+/* Work cards share the navy "Who you'll work with" section, so it needs
+   the full navy-block top padding back instead of who-block's short one. */
+.navy-block.who-block.has-work{padding-top:120px}
+/* E-Commerce "Stores we've launched and grown": 4 cards read as a 2x2 on
+   desktop instead of 3 + an orphan. Tablet (2) and mobile (1) unchanged. */
+@media (min-width:981px){ .why-grid.work-grid.is-pairs{grid-template-columns:repeat(2,1fr)} }
+/* A card with no button (Lux Global Goods) keeps its own height instead of
+   stretching to its row, so it has no blank area under its text. */
+.why-card.work-card.is-natural{align-self:start}
